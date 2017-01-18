@@ -1,0 +1,145 @@
+
+# just-build
+
+[About](About)
+
+[Command Line Interface](CLI)
+
+[Error Reference](Error Reference)
+
+# Quick Reference
+
+## install
+
+```
+npm install just-build --save-dev
+```
+
+## package.json
+
+```js
+{
+  "scripts": {
+    "build": "just-build",
+    "watch": "just-build --watch"
+  },
+  "just-build": {
+    "default": [
+       "just-build src test" // builds src and test (in parallell)
+    ],
+    "src": [
+      "cd src",
+      "tsc [--watch 'Compilation complete.']",
+      "rollup -c", // executed on each code change
+      "eslint src" // executed after rollup (if rollup succeeds)
+    ],
+    "test": [
+      "cd test",
+      "tsc [--watch 'Compilation complete.']",
+      "rollup -c"
+    ],
+    "production": [
+      "NODE_ENV='production'",
+      "just-build"
+    ]
+  }
+}
+```
+
+## Build
+
+```
+just-build
+```
+
+or:
+
+```
+npm run build
+```
+
+## watch
+
+```
+just-build --watch
+```
+
+or:
+
+```
+npm run watch
+```
+
+## Build Specific Task
+
+```
+just-build production
+```
+
+or:
+
+```
+npm run build production
+```
+
+## Watch Specific Task
+
+```
+just-build production --watch
+```
+
+or:
+
+```
+npm run watch production
+```
+
+## Parallell Build
+
+```
+just-build src test
+```
+
+or:
+
+```
+npm run build src test
+```
+
+## Parallell Watch
+
+```
+just-build src test --watch
+```
+
+or:
+
+```
+npm run watch src test
+```
+
+# Limitations
+
+This tool executes each configured command string using [child_process.spawn()](https://nodejs.org/api/child_process.html#child_process_child_process_spawn_command_args_options) with `shell:true`. You can't do all things you could do in bash. For example:
+
+* <strike>echo "hello world" > out.txt</strike>
+* <strike>echo "hello world" | grep "hello" </strike>
+* <strike>echo '$(node -p 1)'</strike>
+
+# Special Commands (not launched by [child_process.spawn()](https://nodejs.org/api/child_process.html#child_process_child_process_spawn_command_args_options))
+
+<table>
+<tr>
+  <th>just-build</th>
+  <td>Will shortcut to call recursively on other scripts without the cost of spawning another just-build process. The `[--watch]` argument is automatically appended and you do not need to add it. You get an error if you do.</td>
+</tr><tr>
+  <th>cd</th>
+  <td>Changes working directory for the next command. Note that working directory will always be the package root initially for each task.</td>
+</tr><tr>
+  <th>NAME=VALUE</th>
+  <td>Sets environment variable such as NODE_ENV=production</td>
+</tr><tr>
+  <th># comments...</th>
+  <td>Every line is stripped from # comments. Can be used to document the purposes of your tasks.</td>
+</tr>
+</table>
