@@ -1,1 +1,1 @@
-A simple task runner without bloat.
+A simple task runner that doesn't bloat your package.
