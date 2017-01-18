@@ -131,7 +131,8 @@ This tool executes each configured command string using [child_process.spawn()](
 * <strike>echo "hello world" | grep "hello" </strike>
 * <strike>echo '$(node -p 1)'</strike>
 
-# Special Commands (not launched by [child_process.spawn()](https://nodejs.org/api/child_process.html#child_process_child_process_spawn_command_args_options))
+# Special Commands
+*(not launched by [child_process.spawn()](https://nodejs.org/api/child_process.html#child_process_child_process_spawn_command_args_options))*
 
 <table>
 <tr>
