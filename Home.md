@@ -52,7 +52,7 @@ npm install just-build --save-dev
 ## Build
 
 ```
-just-build
+node_modules/.bin/just-build
 ```
 
 or:
@@ -64,7 +64,7 @@ npm run build
 ## watch
 
 ```
-just-build --watch
+node_modules/.bin/just-build --watch
 ```
 
 or:
@@ -76,7 +76,7 @@ npm run watch
 ## Build Specific Task
 
 ```
-just-build production
+node_modules/.bin/just-build production
 ```
 
 or:
@@ -88,7 +88,7 @@ npm run build production
 ## Watch Specific Task
 
 ```
-just-build production --watch
+node_modules/.bin/just-build production --watch
 ```
 
 or:
@@ -100,7 +100,7 @@ npm run watch production
 ## Parallell Build
 
 ```
-just-build src test
+node_modules/.bin/just-build src test
 ```
 
 or:
@@ -112,7 +112,7 @@ npm run build src test
 ## Parallell Watch
 
 ```
-just-build src test --watch
+node_modules/.bin/just-build src test --watch
 ```
 
 or:
