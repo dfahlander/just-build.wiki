@@ -31,8 +31,8 @@ your tool with --watch and see what output it prints out when it is finished.
     },
     "just-build": {
         "default": [
-            "just-build myApp [--watch 'just-build myApp done']",
-            "just-build test [--watch 'just-build test done']"
+            "just-build myApp",
+            "just-build test"
         ],
         "myApp": [
             "tsc [--watch 'Compilation complete.']",
@@ -83,8 +83,7 @@ to understand how this works, this is the flow that is executed:
         1. rollup -c
         2. uglifyjs...
         3. bash... and node ...
-        4. At this point, everything in the "myApp" target is built. It will now output 'just-build myApp done.'
-           to stdout. Then it will continue by invoking the next target 'test':
+        4. At this point, everything in the "myApp" target is built. Then it will continue by invoking the next target 'test':
         5. tsc --project test --watch
         6. Whenever stdout from tsc --project test --watch emits "Compilation complete.", execute following:
             1. echo "Foo Bar"
@@ -94,18 +93,28 @@ to understand how this works, this is the flow that is executed:
 Notice that the script starts by invoking commands sequencially, but as soon as it reaches a command marked with
 [--watch], it will start listen to stdout of that process in parallell with continuing the flow.
 
+So in the end, it will keep two tsc processes alive - both the one that listens for changes in the source of myApp, but also listen for changes in test.
+
+On any change in the apps source, the test tsc process will be killed and the flow will re-run from `rollup -c` and forth. Then it will kick-in the tsc that listens for changes in test again.
+
+On any change in the apps test code, the test tsc process will wake up and the flow will re-run from `echo "Foo Bar"`.
+
 To just build myApp:
 
 ```
-npm run build -- myApp
+npm run build myApp
 ```
-*Do not forget the empty "--" in the middle!*
-
 
 To build myApp and start watching:
 
 ```
-npm run build -- myApp --watch
+npm run build myApp -- --watch
+```
+
+or:
+
+```
+npm run watch myApp
 ```
 
 # PATH env variable
@@ -131,6 +140,7 @@ windows too.
 Each command listed is passed to [child_process.spawn()](https://nodejs.org/api/child_process.html#child_process_child_process_spawn_command_args_options)
 except the following specialities:
 
+* "just-build"  - If a line begins with "just-build", it will shortcut it to call itself recursively without spawning a new process. It will also automatically append nescessary `[--watch ...]` arguments, so you don't need to add them there.
 * "cd"  - If a line begins with "cd" the script will invoke process.chdir on the rest. Invoking [child_process.spawn()](https://nodejs.org/api/child_process.html#child_process_child_process_spawn_command_args_options)
 would have no effect.
 * "NAME=VALUE" - You may set an environment variable like NODE_ENV="production" on a single line
@@ -141,9 +151,8 @@ contains it, it will launch a new child-process that continues the rest of the f
 listening for more *grep-string* occurrancies.
 
 # Recursive use
-As the sample shows, you can have a main task calling sub tasks by invoking `just-build task_name [--watch 'just-build task_name done']`.
-It is treated as any other command, namely calling just-build task if no watch flag was used, and just-build task --watch if watch
-flag was used. It watches for a line 'just-build task_name done' which is safe to listen for to detect when the full flow has been built.
+As the sample shows, you can have a main task calling sub tasks by invoking `just-build task_name`.
+It is used to recursively invoke that list of commands. Also works in --watch mode.
 
 # Automatic Cancellation of tasks
 If you have several commands containing [--watch ...], or if you are building the watch mode will execute parallell
