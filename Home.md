@@ -5,6 +5,8 @@
 
 [Command Line Interface](CLI)
 
+[Configuration](Configuration)
+
 [Technical Details](Technical Details)
 
 [Error Reference](Error Reference)
