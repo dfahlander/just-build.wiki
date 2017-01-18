@@ -16,6 +16,7 @@
 ```
 npm install just-build --save-dev
 ```
+*Using `--save-dev` because you wouldn't need it globally if you configure a build script in package.json.*
 
 ## package.json
 
