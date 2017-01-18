@@ -19,6 +19,6 @@ just-build [<options>] [<tasks>]
 
 ## Tasks
 
-Name one or several tasks [configured in package.json under "just-build" attribute](Configuration). If no task name is given, it will try lookup a task named "default".
+Name one or several tasks [configured in package.json](Configuration) under "just-build" attribute. If no task name is given, it will try lookup a task named "default".
 
 
