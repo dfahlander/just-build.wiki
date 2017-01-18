@@ -16,3 +16,9 @@ just-build [<options>] [<tasks>]
                  given, that file will be parsed for "just-build" attribute just like
                  package.json is read.
 ```
+
+## Tasks
+
+Name one or several tasks configured in package.json under "just-build" attribute. If no task name is given, it will try lookup a task named "default".
+
+
