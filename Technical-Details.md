@@ -1,6 +1,6 @@
 # --watch explained
 
-Babel has it, buble has it, tsc has it, rollup has it, webpack has it. I'm talking about the --watch flag. It's a great
+Babel has it, buble has it, tsc has it, rollup has it, webpack has it. It's a great
 flag that makes the build-system start watching for file changes once it is finished building. On any
 change, these tools can incrementially build the library.
 
