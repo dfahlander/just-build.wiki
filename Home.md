@@ -16,7 +16,7 @@
 ```
 npm install just-build --save-dev
 ```
-*Using `--save-dev` because you typically configure `npm run build` to call upon it, and npm build scripts is fine with locally installed binaries.*
+*Using `--save-dev` because you typically configure `npm run build` to call upon it, which works perfectly well will locally installed binaries.*
 
 ## package.json
 
