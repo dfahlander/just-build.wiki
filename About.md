@@ -1,4 +1,6 @@
-just-build is a simple task runner that doesn't bloat your npm package. Features:
+`just-build` is a simple task runner that doesn't bloat your npm package.
+
+# Features
 
 * Define build tasks within package.json - no config files needed.
 * Can run commands sequencially or in parallell.
