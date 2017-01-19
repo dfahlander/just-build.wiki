@@ -1,15 +1,14 @@
-
 # just-build
 
-[About](About)
+[About](https://github.com/dfahlander/just-build/wiki/About)
 
-[Command Line Interface](CLI)
+[Command Line Interface](https://github.com/dfahlander/just-build/wiki/CLI)
 
-[Configuration](Configuration)
+[Configuration](https://github.com/dfahlander/just-build/wiki/Configuration)
 
-[Technical Details](Technical Details)
+[Technical Details](https://github.com/dfahlander/just-build/wiki/Technical-Details)
 
-[Error Reference](Error Reference)
+[Error Reference](https://github.com/dfahlander/just-build/wiki/Error-Reference)
 
 # Quick Reference
 
