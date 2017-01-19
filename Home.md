@@ -143,7 +143,7 @@ This tool executes each configured command string using [child_process.spawn()](
   <td>Locally installed binary modules (those in node_modules/.bin/) will be executed using child_process.fork() instead of child_process.spanwn() to optimize resources.</td>
 </tr><tr>
   <th>node</th>
-  <td>If you execute a JS script using node scripts/myscript.js the script will be executed using child_process.fork() instead of child_process.spanwn() to optimize resources.</td>
+  <td>If you execute a JS script using <pre>node scripts/myscript.js</pre> the script will be executed using child_process.fork() instead of child_process.spanwn() to optimize resources.</td>
 </tr><tr>
   <th>cd</th>
   <td>Changes working directory for the next command. Note that working directory will always be the package root initially for each task.</td>
