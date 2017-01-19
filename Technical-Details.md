@@ -148,7 +148,7 @@ would have no effect.
 * "[--watch <grep-string>]" - If a line has a substring "[--watch .*]", it will be omitted unless --watch was given to the just-build itself.
     If so, it will only use "--watch" part (not "[", "]" or the grep-string). Then, it will start listening for *grep-string* and when a line contains it, it will launch a new child-process that continues the rest of the flow while still keeping the orig process alive listening for more *grep-string* occurrancies.
 * &lt;locally installed binary&gt;  - Locally installed binary modules (those in node_modules/.bin/) will be executed using child_process.fork() instead of child_process.spanwn() to optimize resources.
-* node	- If you execute a JS script using node scripts/myscript.js the script will be executed using child_process.fork() instead of child_process.spanwn() to optimize resources.
+* node	- If you execute a JS script using `node scripts/myscript.js` the script will be executed using child_process.fork() instead of child_process.spanwn() to optimize resources.
 
 # Recursive use
 As the sample shows, you can have a main task calling sub tasks by invoking `just-build task_name`.
